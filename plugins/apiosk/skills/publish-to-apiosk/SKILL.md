@@ -11,16 +11,19 @@ the upstream code does not change.
 
 ## Before you publish
 
-Publishing needs an Apiosk provider token (`sk_live_…`). Discovery and paid calls
-work on the OAuth session alone, but publishing does not.
+Publishing is granted when you connect Apiosk: the sign-in screen has a
+checkbox that authorizes this editor to publish APIs on your behalf. Discovery
+and paid calls work without it.
 
-Try `list_x402_routes` first. If it fails with a token error, tell the user:
+Try `list_x402_routes` first. If it fails with a token error, the box was not
+ticked. Tell the user:
 
-> Publishing needs a provider key. Mint one at https://apiosk.com under
-> Settings → API keys, then add it to the Apiosk MCP server config as
-> `APIOSK_PROVIDER_TOKEN`.
+> Publishing was not authorized for this connection. Reconnect the Apiosk MCP
+> server and tick "Also let Cursor publish APIs on my behalf" on the sign-in
+> screen. Alternatively, mint a key at https://apiosk.com under Settings → API
+> keys and set it as `APIOSK_PROVIDER_TOKEN`.
 
-Then stop and wait. Do not try to work around it, and never ask for the key to be
+Then stop and wait. Do not try to work around it, and never ask for a key to be
 pasted into the chat.
 
 ## 1. Find what is worth selling

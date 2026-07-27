@@ -24,10 +24,11 @@ screen lets you connect a wallet, and you land back in the editor.
 
 ## Publishing
 
-Publishing needs an Apiosk provider token. Mint one at
-[apiosk.com](https://apiosk.com) under **Settings → API keys** and set it as
-`APIOSK_PROVIDER_TOKEN` on the MCP server. Discovery and paid calls work on the
-OAuth session alone.
+Tick **"Also let Cursor publish APIs on my behalf"** on the Apiosk sign-in
+screen and publishing works in the same session — listings pay out to the
+account you signed in with, and the grant is revocable at
+[apiosk.com](https://apiosk.com) under **Settings → API keys**. Discovery and
+paid calls need no grant at all.
 
 New routes enter a review queue and go live on operator approval. Once approved
 a route serves x402, appears in `gateway.apiosk.com/.well-known/x402`, and is
