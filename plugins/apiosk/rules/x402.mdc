@@ -1,0 +1,58 @@
+---
+description: How HTTP 402 payments work on the Apiosk gateway, and which Apiosk tool to reach for. Apply when publishing a paid API, when handling a 402 Payment Required response, or when calling an API that costs money per request.
+alwaysApply: false
+---
+
+# Paid APIs over x402
+
+A paid route on the Apiosk gateway answers every unpaid request with `402 Payment
+Required` and never calls the upstream API. The response carries what the caller
+needs to pay:
+
+```http
+HTTP/1.1 402 Payment Required
+X-Payment-Amount: 0.01
+X-Payment-Currency: USDC
+X-Payment-Protocol: x402
+X-Request-Id: <uuid>
+```
+
+The caller retries the same request with an `X-Payment` header holding a signed
+payment. The gateway verifies it, forwards the request upstream unchanged, and
+returns the upstream response. Method, path, query and body are preserved exactly
+— the gateway does not parse or rewrite bodies.
+
+Paid URLs look like `https://gateway.apiosk.com/{slug}/{path}`.
+
+## Picking a tool
+
+| Situation | Tool |
+|---|---|
+| Find an API that does X | `apiosk_discover`, or `apiosk_search` / `apiosk_explore` to browse |
+| Read one listing's details | `apiosk_get_api` |
+| Call an API listed on Apiosk | `apiosk_execute` |
+| Read the live price of any x402 URL | `apiosk_inspect_x402` |
+| Call a paid endpoint **not** listed on Apiosk | `apiosk_fetch_paid` |
+| Publish one endpoint as a paid route | `publish_x402_route` |
+| Publish several routes from one project | `publish_project` |
+| List / change / disable your own routes | `list_x402_routes`, `update_x402_route`, `unpublish_x402_route` |
+| Check a route works once it is live | `test_x402_route` |
+
+## Spending money
+
+Never spend on the user's behalf without telling them the amount first.
+
+- `apiosk_execute` settles the listed price from the connected wallet
+  automatically. Report the price before calling it.
+- `apiosk_fetch_paid` pays an arbitrary external URL. Always call
+  `apiosk_inspect_x402` on that URL first, state the exact amount to the user,
+  wait for confirmation, then pass that amount as `confirmed_price_usdc`.
+
+If no wallet is connected, say so and stop. Do not ask the user to paste a
+private key into the chat.
+
+## Prices
+
+Prices are per call, in USDC, on Base by default. Anything below `0.001` is
+usually not worth metering. The settlement wallet receives 98% of each payment;
+Apiosk keeps a 2% platform fee.

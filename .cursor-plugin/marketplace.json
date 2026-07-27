@@ -1,0 +1,18 @@
+{
+  "name": "apiosk",
+  "owner": {
+    "name": "Apiosk",
+    "email": "olivier@apiosk.com"
+  },
+  "metadata": {
+    "description": "Monetize and consume APIs with per-call USDC payments over x402",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "apiosk",
+      "source": "./plugins/apiosk",
+      "description": "Publish your API as a paid x402 route and let agents discover and pay for APIs, without leaving the editor"
+    }
+  ]
+}

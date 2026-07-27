@@ -1,0 +1,22 @@
+{
+  "name": "apiosk",
+  "displayName": "Apiosk",
+  "version": "0.1.0",
+  "description": "Turn any HTTPS endpoint into a paid x402 route that settles in USDC to your wallet, and let your agents discover and pay for APIs the same way.",
+  "author": {
+    "name": "Apiosk",
+    "email": "olivier@apiosk.com",
+    "url": "https://apiosk.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "api",
+    "monetization",
+    "x402",
+    "payments",
+    "usdc",
+    "agents",
+    "mcp"
+  ],
+  "logo": "assets/logo.svg"
+}
